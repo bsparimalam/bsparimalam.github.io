@@ -1,0 +1,122 @@
+var e=`---
+description: A tour of Notes
+tags: [welcome, guide]
+---
+
+# Welcome to Notes
+
+Notes is a small place to write in Markdown. Nothing you write is kept by this app: a Note is a file on your own drive, and nothing is sent anywhere unless you set up a Provider and use one of its features. This page is a Note like any other: edit it, copy from it, or replace it with a new one.
+
+[TOC]
+
+## Writing
+
+Press **Mod-E** to switch between Edit Mode and Read Mode. Everything below is written in plain text, so look at it in Edit Mode, then in Read Mode.
+
+You can write _emphasis_, **strong text**, ~~strikethrough~~, \`inline code\` and [links](https://developer.mozilla.org/en-US/docs/Web/HTML). A link can also point to a definition at the bottom of the Note, like [this reference link][ref].
+
+A few more marks: ==highlight== (\`==highlight==\`), H~2~O for subscript (\`H~2~O\`), x^2^ for superscript (\`x^2^\`) and <u>underline</u> (\`<u>underline</u>\`). A space inside a subscript or a superscript needs a backslash before it, as in \`~a\\ b~\`.
+
+### Lists and tasks
+
+- A bullet
+- Another bullet
+  - A nested one
+
+1. A numbered item
+2. Another one
+
+- [x] A finished task
+- [ ] A task still to do
+
+In Edit Mode, **Tab** puts a list item under the one above it, and **Shift-Tab** brings it back. Because Tab indents, press **Esc** and then **Tab** to leave the editor with the keyboard.
+
+### A table
+
+| Feature                  | Needs a Provider |
+| ------------------------ | :--------------: |
+| Editing and Read Mode    |        No        |
+| Lint and Table Format    |        No        |
+| Autocomplete and Compose |       Yes        |
+
+Select a table and press **Mod-Alt-F** to tidy it.
+
+### Code and quotes
+
+\`\`\`ts
+function greet(name: string): string {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+> A quotation looks like this.
+
+> [!NOTE]
+> An Alert like this one is a quote that starts with a marker.
+
+> [!TIP]
+> Alerts come in five kinds: NOTE, TIP, IMPORTANT, WARNING and CAUTION.
+
+## Beyond plain text
+
+### Math
+
+Write math between dollar signs, such as $e^{i\\pi} + 1 = 0$, or on its own lines:
+
+$$
+\\int_0^1 x^2 \\, dx = \\frac{1}{3}
+$$
+
+### Diagrams
+
+A fenced block marked \`mermaid\` becomes a diagram:
+
+\`\`\`mermaid
+flowchart LR
+  Write --> Read --> Export
+\`\`\`
+
+### Footnotes
+
+A footnote sits at the end of the sentence that needs it.[^1]
+
+### Images
+
+Paste a picture, drop one on the editor, or run **Insert image…** from the command palette. The picture is stored inside this Note, and its data folds into one line in Edit Mode.
+
+With an Image model set up in Settings (Gemini or ChatGPT), you can ask for a picture in the Context Menu's field, such as "draw a robot reading these notes". A card shows the drawing prompt for you to change; nothing is sent until you press **Generate**, and the picture goes into the Note only when you **Accept** it.
+
+![A small landscape][img-1]
+
+## Getting around
+
+| Shortcut  | What it does                           |
+| --------- | -------------------------------------- |
+| Mod-K     | Open the command palette               |
+| Mod-E     | Switch between Edit Mode and Read Mode |
+| Mod-O     | Open a file                            |
+| Mod-S     | Save to disk                           |
+| Mod-F     | Search in the Note                     |
+| Mod-Alt-G | Compose: describe what to write        |
+| Mod-Alt-P | Proofread now                          |
+| Mod-Alt-V | Open Review                            |
+
+Everything else is in the command palette: press **Mod-K** and type a few letters. Until you save it, a Note exists only in this page: in Chrome and Edge, **Save…** in the status bar (or **Mod-S**) chooses a file, and from then on it is saved as you type; in other browsers **Mod-S** downloads the file. You can work offline once the app has loaded.
+
+## Writing with help
+
+Autocomplete, Compose, Proofread, Review and Tableize use a model from a Provider. To set one up, open Settings from the palette, choose Claude, ChatGPT, Gemini or Ollama, and paste a key (Ollama needs none). Nothing is suggested, and nothing is sent, until you do.
+
+Select some text and right-click it (or long-press on a touch screen, or press the Menu key), and the **Context Menu** opens by it. Its Tool row (Cut, Copy, Paste, the three kinds of list, Tableize) and its Style row (Bold, Italics, Underline, Highlight, Strikethrough, Subscript and Superscript) need no Provider. With one, you can type what you want done (_shorter_, _add a sentence on cost_, _what does this mean?_) or pick one of the five actions it guesses, and Compose does it: a change is shown as a diff to accept, and an answer is shown on a card. To guess, opening the menu sends the selected text and the text around it to your fast model; turn that off with "Suggest actions in the context menu" in Settings. Selecting text alone sends nothing.
+
+What is sent where is listed on the [privacy page](./privacy.html). In short: only the text a feature needs, only to the Provider you chose, and a picture only when you select it for Compose, tick **Include images** for a Review, or say yes in Listen.
+
+## Export
+
+Export a Note as HTML, copy its HTML, download it as a Markdown file, or print it and choose "Save as PDF". Math and diagrams come with it.
+
+[^1]: Footnotes are collected at the bottom of the page in Read Mode.
+
+[ref]: https://commonmark.org/help/
+[img-1]: data:image/webp;base64,UklGRjgFAABXRUJQVlA4ICwFAABQIACdASrwAHgAPlEmkEWjoiGT7CQAOAUEsbdv+mXKPnfDPp0WP+07yv/DMAz63MVHzPxw/I7tWJC4gh+d+3LtAeJZ03vMB+uv7R+916HvQA/onUAegB+qvppftB8Hn7Yfsx7Z7lYxQEqp7INQTybvW76AH7YjH8YW0V+Y5gbStX//Tf/wMgs57f4oBepQ4KJ//+r//3p////AyHhCFhkpOPUq2nSWovB/9JK3MP/9S5P9I//jXlmPHJu/5QMbGXxBf+V/bPUP+8t77QbSFpdLtnMcJ1xtHwP//+g2awb3fnJ3TWWseJvvUPOe9FjXZOGn8IHgQJ9yKJ+VuF8WFOqKe8AvxE6T750n1AAA/vAHK4B1/64CosdJmM/8guYXwJ5ux94ksmMMK90Mutk+Q8U+5v/0wdkRzT/jmckDE6cWytkG1FqEbEdVzXdGnI9Po0mPRpSv9bOIBA5HP1qG1qfKk3HMgisGkinuPHDT+TixilyVIWj9Y3rh8r3N1yWHEtq315H3/lU5gn5G6NR7HokZwHLX39eqm+Q23oRCY+LL60cYEhmNX3id/4c+fbsm6u5MfkDPUcJ5EuZfG8YgepxcSX2lx77+bmxbZFRHJOqW9sCj/IU+lRX/fdMT9+soyql9Fdr48LgTLiDeD36bONH+S6EOcE66MDx34Ko2yB9UNPf6jZoJQyl76NlsHyterDMGh7yetgg4OSFuCHEzuYKs97RACIDf3P8dLRdBkPjHNK+DBeB9nRN4F8Pvuc5wBgwwvRTfJkJM5vrnhtHRfvqJ1k+BNbyfiW5oMYgQakoqAaEffMHufeBEHwotVbjfTA43ktgq8uDrgwvzVcNmM+RhgXdrb2eJ4mcADa84RAFqB3YFqX4PCrZCxVaIEcOrfSw7VgXHnbi8cA5nffbo7Fr4ThAxBmouK6r+je+ayHTdaDH1/FFVZg+SH+cgsbFt0SsvVR9xNPsvprPh2/CtedIC+oJnonaMHxUK8qLL9XrUjRtN/N4bnr5e6MR69sY3FvzLP0YOeIPVlPKA2glenDNX8mlFrtu3yWGCz6V+ZMDWPM7x/vPVpr0lprhMNynirPxr4VD3Qi4dN/aczzhY7cBwAeLYO7WPxkAma6MvTfGerWVWtLlA+IugyHxjqS/ogOf8r3X5qWJjEVlFuS3EGeUDg84cqvPJO0o4CvHNNdvZNpqKG++1WbSjxwQCZ8zetTn8WELJNN9dv1oAXEUaPHdOjkie+/m+GbH8DgcGdeknCbbMjFJQiOkSEwXxjB625nnd8UaTqvagbh/J7WonXb978+0t283mzGbb4dWMc2Cf/+6uxniJh2IMUDkUvfqW+P/kuhpdTQsM/DkzgBp1f/UycJ06V8JNbB5HFf0CL461tG5ONFlHhreU/d+Cmiffd934KaGKTn2OysRzbIjLApo4ltxICLy/rv11XY82OMItP9JDktiFRP5zxF4l3xRRTawS4A+7QF10ANgcMesleMk6Qcab1oVnchO7rBPPuvOq69ywCFC1TTzttPSU95srT/Xs5Uu4xya4itqer4mOyUXbNChyrC9hD4Q7kL+CN7e8kSaR8Rirzw629nas3heVH+fjGQaz5aYxSFE27lmFRjoTsnIhFFFu8o2wqndAArpZG/pX3f8nsYl0dEDQ04+l3aAT00TS6QBLpnJh9fFc3zOBJ/B3oBSaoTRHoD+8tnq6WeoDJLltqlIH8IM5i8tmsQyU9TnoU9ahypQ6+HAAacAAAAAAAAA2EgAAAAAA
+`;export{e as default};

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Privacy — Notes</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0;
+        padding: 32px 20px 64px;
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: #1f2328;
+        background: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          color: #e6edf3;
+          background: #0d1117;
+        }
+        a {
+          color: #4493f8;
+        }
+        th,
+        td {
+          border-color: #30363d;
+        }
+        th {
+          background: #151b23;
+        }
+        code {
+          background: #212830;
+        }
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin: 2rem 0 0.5rem;
+      }
+      a {
+        color: #0969da;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 12px 0;
+      }
+      th,
+      td {
+        border: 1px solid #d0d7de;
+        padding: 8px 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f6f8fa;
+      }
+      code {
+        font:
+          0.9em ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          Consolas,
+          monospace;
+        background: #eaeef2;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+      .lead {
+        color: #57606a;
+        margin: 0 0 24px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .lead {
+          color: #9198a1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Privacy</h1>
+      <p class="lead">What Notes keeps, and what it sends, in plain words.</p>
+
+      <h2>In short</h2>
+      <ul>
+        <li>The app collects nothing. There is no analytics, no telemetry and no account.</li>
+        <li>
+          Your Notes are the files you save on your own drive; the app keeps no copy of them. Your
+          settings and your keys stay in this browser profile.
+        </li>
+        <li>
+          The app sends data only to the Provider you set up, only for a feature you use, and only
+          what is listed below. Which Provider receives a file or a recording is your choice, for
+          that action.
+        </li>
+        <li>
+          The data of an image embedded in a Note is never sent as text. It reaches a Provider only
+          as a picture, scaled to at most 1,024 pixels, and only in three cases: a picture inside
+          the text you selected for Compose, every picture of the Note when you tick Include images
+          for a Review, and a picture Listen describes, after you allow it. Smart Actions,
+          Autocomplete, Proofread, Tableize and Export as never send one.
+        </li>
+        <li>
+          Nothing that is sent is stored by the app. Keys are stored unencrypted on this device, so
+          use a key you can revoke.
+        </li>
+      </ul>
+
+      <h2>What is sent, by feature</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Sent to the Provider</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Autocomplete</td>
+            <td>
+              At most 2,000 characters before the cursor and 200 after (in a code, math or Mermaid
+              block, the enclosing block, about 4,000 before and 800 after)
+            </td>
+          </tr>
+          <tr>
+            <td>Proofread</td>
+            <td>Changed blocks only</td>
+          </tr>
+          <tr>
+            <td>Tableize</td>
+            <td>The selection</td>
+          </tr>
+          <tr>
+            <td>Review</td>
+            <td>
+              The whole Note and the optional focus text (embedded image data left out). With
+              Include images ticked, which is off each time, every picture of the Note too, up to
+              20, scaled to at most 1,024 pixels, if your default model can read images
+            </td>
+          </tr>
+          <tr>
+            <td>Compose</td>
+            <td>
+              The instruction, and the whole Note when it fits your default model; otherwise the
+              selection and up to 4,000 characters on either side (embedded image data left out). A
+              picture inside the selection goes with it, up to 8, scaled to at most 1,024 pixels, if
+              your default model can read images; a caret or the text beside a picture sends none
+            </td>
+          </tr>
+          <tr>
+            <td>Smart Actions</td>
+            <td>
+              When the context menu is opened (by a right-click, a long press, the Menu key,
+              Shift-F10 or the command palette; selecting text sends nothing): the selection, or the
+              paragraph at the cursor, up to 1,000 characters before it and 300 after, and the
+              Note&rsquo;s title, to your fast model (embedded image data left out). Turn it off
+              with &ldquo;Suggest actions in the context menu&rdquo; in Settings, and nothing is
+              sent when it is opened
+            </td>
+          </tr>
+          <tr>
+            <td>Export as, a format written by a Provider</td>
+            <td>
+              The whole Note, without the data of its images, to your default model, which writes
+              the file. You see the result before it is saved. Nothing is stored
+            </td>
+          </tr>
+          <tr>
+            <td>Listen</td>
+            <td>
+              The text of each block, to the Provider that speaks, in pieces of about 1,000
+              characters (links are read by their text, never their address; code is announced, not
+              sent). A formula, table or diagram and a line of context go to your default model to
+              be put into words, unless you turn that off. An image embedded in the Note goes,
+              scaled to at most 1,024 pixels, to your default model only if you say yes. The audio
+              is kept in memory for the session and never stored
+            </td>
+          </tr>
+          <tr>
+            <td>Import of a file that is not Markdown</td>
+            <td>
+              The file itself, to the Provider you choose for it in the Import dialog, with the
+              description of its format if you wrote one. A <code>.txt</code> file goes, as text, to
+              your default model. Nothing is sent until you press Import, and the original file is
+              never stored
+            </td>
+          </tr>
+          <tr>
+            <td>Dictation and audio Import</td>
+            <td>
+              The recording, to the Provider you choose for transcription (ChatGPT, Gemini or
+              Ollama); then the transcript and the text around the cursor, to your default model, to
+              add Markdown syntax. The recording is kept in memory until you accept or reject the
+              result, and is never stored
+            </td>
+          </tr>
+          <tr>
+            <td>Generated pictures</td>
+            <td>
+              Only the drawing prompt, as it stands when you press Generate in the Picture card, to
+              the Provider of your Image model, which may not be your default model&rsquo;s. Nothing
+              else is sent to it: nothing of your Note, and none of its pictures. The prompt is
+              written by your default model from what Compose sent it, and you can change it first.
+              The picture is kept in the Note only if you accept it
+            </td>
+          </tr>
+          <tr>
+            <td>Lint, Table Format, Read Mode, Export HTML, Print and PDF</td>
+            <td>Nothing; runs locally</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Each Provider's own policy</h2>
+      <p>When you use a Provider, its privacy policy applies to what it receives:</p>
+      <ul>
+        <li>
+          <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a> (Claude)
+        </li>
+        <li>
+          <a href="https://openai.com/policies/privacy-policy" rel="noopener">OpenAI</a> (ChatGPT)
+        </li>
+        <li><a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Gemini)</li>
+        <li>Ollama runs on your own computer and sends nothing off it.</li>
+      </ul>
+
+      <p><a href="./">Back to Notes</a></p>
+    </main>
+  </body>
+</html>
