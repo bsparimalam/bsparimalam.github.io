@@ -1,0 +1,1 @@
+function e(e,t){return t.trim()===``||/\s/.test(t)?[...e]:[t,...e.filter(e=>e!==t)].slice(0,24)}export{e as rememberSymbol};

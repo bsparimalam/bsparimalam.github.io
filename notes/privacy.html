@@ -102,8 +102,12 @@
       <ul>
         <li>The app collects nothing. There is no analytics, no telemetry and no account.</li>
         <li>
-          Your Notes are the files you save on your own drive; the app keeps no copy of them. Your
-          settings and your keys stay in this browser profile.
+          Your Notes are the files you save on your own drive. The app keeps no library of them, and
+          nothing reopens by itself. The one exception is text you haven't saved: a copy of it is
+          kept in this browser for up to 30 days, shown only by Recover in the File tab, and deleted
+          as soon as the text is saved to a file or downloaded. A switch in Settings, Keep unsaved
+          text for Recover, turns it off and deletes every copy. The copy is never sent anywhere.
+          Your settings and your keys stay in this browser profile too.
         </li>
         <li>
           The app sends data only to the Provider you set up, only for a feature you use, and only
@@ -115,7 +119,11 @@
           as a picture, scaled to at most 1,024 pixels, and only in three cases: a picture inside
           the text you selected for Compose, every picture of the Note when you tick Include images
           for a Review, and a picture Listen describes, after you allow it. Smart Actions,
-          Autocomplete, Proofread, Tableize and Export as never send one.
+          Autocomplete, Proofread and Export as never send one.
+        </li>
+        <li>
+          What is sent is always the Accepted text of the Note: the text as if every pending
+          Suggestion were rejected and every Comment removed. Comments never leave the app.
         </li>
         <li>
           Nothing that is sent is stored by the app. Keys are stored unencrypted on this device, so
@@ -135,57 +143,74 @@
           <tr>
             <td>Autocomplete</td>
             <td>
-              At most 2,000 characters before the cursor and 200 after (in a code, math or Mermaid
-              block, the enclosing block, about 4,000 before and 800 after)
+              At most 2,000 characters of the Accepted text before the cursor and 200 after (in a
+              code, math or Mermaid block, the enclosing block, about 4,000 before and 800 after)
             </td>
           </tr>
           <tr>
             <td>Proofread</td>
-            <td>Changed blocks only</td>
+            <td>
+              Changed blocks only, as Accepted text, each with the line before it; it checks
+              markdown as well as words
+            </td>
           </tr>
           <tr>
-            <td>Tableize</td>
-            <td>The selection</td>
+            <td>Dictionary</td>
+            <td>
+              The word you looked up (the selected words, up to five, or the word at the cursor) and
+              up to 300 characters of the Accepted text either side, to your fast model (embedded
+              image data left out)
+            </td>
+          </tr>
+          <tr>
+            <td>Translate</td>
+            <td>
+              The selection, or the whole Note when nothing is selected, as Accepted text, and the
+              language you named, to your default model (embedded image data left out). A long Note
+              is sent in pieces. You see the result as a change to accept before anything is written
+            </td>
           </tr>
           <tr>
             <td>Review</td>
             <td>
-              The whole Note and the optional focus text (embedded image data left out). With
-              Include images ticked, which is off each time, every picture of the Note too, up to
-              20, scaled to at most 1,024 pixels, if your default model can read images
+              The whole Note as Accepted text, and the optional focus text (embedded image data left
+              out). With Include images ticked, which is off each time, every picture of the Note
+              too, up to 20, scaled to at most 1,024 pixels, if your default model can read images
             </td>
           </tr>
           <tr>
             <td>Compose</td>
             <td>
-              The instruction, and the whole Note when it fits your default model; otherwise the
-              selection and up to 4,000 characters on either side (embedded image data left out). A
-              picture inside the selection goes with it, up to 8, scaled to at most 1,024 pixels, if
-              your default model can read images; a caret or the text beside a picture sends none
+              The instruction, and the whole Note as Accepted text when it fits your default model;
+              otherwise the selection and up to 4,000 characters of it on either side (embedded
+              image data left out). A picture inside the selection goes with it, up to 8, scaled to
+              at most 1,024 pixels, if your default model can read images; a caret or the text
+              beside a picture sends none. The Command Box&rsquo;s Ask row is Compose, and sends the
+              same: what you typed there is the instruction, and nothing is sent while you type
             </td>
           </tr>
           <tr>
             <td>Smart Actions</td>
             <td>
               When the context menu is opened (by a right-click, a long press, the Menu key,
-              Shift-F10 or the command palette; selecting text sends nothing): the selection, or the
-              paragraph at the cursor, up to 1,000 characters before it and 300 after, and the
-              Note&rsquo;s title, to your fast model (embedded image data left out). Turn it off
-              with &ldquo;Suggest actions in the context menu&rdquo; in Settings, and nothing is
-              sent when it is opened
+              Shift-F10, the Command Box or the Ribbon&rsquo;s Compose button; selecting text sends
+              nothing): the selection, or the paragraph at the cursor, as Accepted text, up to 1,000
+              characters before it and 300 after, and the Note&rsquo;s title, to your fast model
+              (embedded image data left out). Turn it off with &ldquo;Suggest actions in the context
+              menu&rdquo; in Settings, and nothing is sent when it is opened
             </td>
           </tr>
           <tr>
             <td>Export as, a format written by a Provider</td>
             <td>
-              The whole Note, without the data of its images, to your default model, which writes
-              the file. You see the result before it is saved. Nothing is stored
+              The whole Note as Accepted text, without the data of its images, to your default
+              model, which writes the file. You see the result before it is saved. Nothing is stored
             </td>
           </tr>
           <tr>
             <td>Listen</td>
             <td>
-              The text of each block, to the Provider that speaks, in pieces of about 1,000
+              The Accepted text of each block, to the Provider that speaks, in pieces of about 1,000
               characters (links are read by their text, never their address; code is announced, not
               sent). A formula, table or diagram and a line of context go to your default model to
               be put into words, unless you turn that off. An image embedded in the Note goes,
@@ -206,9 +231,9 @@
             <td>Dictation and audio Import</td>
             <td>
               The recording, to the Provider you choose for transcription (ChatGPT, Gemini or
-              Ollama); then the transcript and the text around the cursor, to your default model, to
-              add Markdown syntax. The recording is kept in memory until you accept or reject the
-              result, and is never stored
+              Ollama); then the transcript and the Accepted text around the cursor, to your default
+              model, to add Markdown syntax. The recording is kept in memory until you accept or
+              reject the result, and is never stored
             </td>
           </tr>
           <tr>
@@ -222,11 +247,15 @@
             </td>
           </tr>
           <tr>
-            <td>Lint, Table Format, Read Mode, Export HTML, Print and PDF</td>
+            <td>Table Format, Read Mode, Export HTML, Print and PDF</td>
             <td>Nothing; runs locally</td>
           </tr>
         </tbody>
       </table>
+      <p>
+        The Accepted text is the Note as if every pending Suggestion were rejected and every Comment
+        removed. Comments never leave the app.
+      </p>
 
       <h2>Each Provider's own policy</h2>
       <p>When you use a Provider, its privacy policy applies to what it receives:</p>

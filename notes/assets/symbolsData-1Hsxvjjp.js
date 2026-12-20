@@ -1,0 +1,1 @@
+import{Y as e,i as t}from"./index-CK2qJhNx.js";var n;function r(){return n??=e(()=>import(`./characters-CyWnpeDg.js`).then(e=>t(e.default),e=>{throw n=void 0,e}),[],import.meta.url)}export{r as loadSymbolIndex};
