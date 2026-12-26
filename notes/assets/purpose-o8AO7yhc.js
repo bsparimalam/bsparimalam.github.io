@@ -1,0 +1,1 @@
+function e(e){return e===`autocomplete`||e===`choose`||e===`smartActions`||e===`dictionary`}export{e as t};

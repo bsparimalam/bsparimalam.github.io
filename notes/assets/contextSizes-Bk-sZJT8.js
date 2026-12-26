@@ -1,0 +1,1 @@
+function e(){let e=new Map;return async(t,n,r)=>{let i=`${n.provider}:${n.model}`;if(e.has(i))return e.get(i);try{let a=(await t.listModels(r)).find(e=>e.id===n.model);return e.set(i,a?.contextTokens),a?.contextTokens}catch{return}}}export{e as t};

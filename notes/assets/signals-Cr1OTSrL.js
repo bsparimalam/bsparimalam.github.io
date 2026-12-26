@@ -1,1 +1,0 @@
-function e(e,t){if(!e)return t??void 0;if(!t)return e;if(typeof AbortSignal.any==`function`)return AbortSignal.any([e,t]);let n=new AbortController,r=()=>n.abort();return(e.aborted||t.aborted)&&r(),e.addEventListener(`abort`,r,{once:!0}),t.addEventListener(`abort`,r,{once:!0}),n.signal}export{e as t};

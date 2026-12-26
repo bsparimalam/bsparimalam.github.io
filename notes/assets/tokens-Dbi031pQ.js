@@ -1,0 +1,1 @@
+function e(e){return Math.ceil(e.length/4)}export{e as t};

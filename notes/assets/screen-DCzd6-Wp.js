@@ -1,0 +1,1 @@
+function e(){let e=e=>typeof window.matchMedia==`function`?window.matchMedia(e):null,t=e(`(max-width: 720px)`),n=e(`(pointer: coarse)`);return{sheet:()=>t?.matches??!1,touch:()=>n?.matches??!1,onSheetChange(e){return t?.addEventListener(`change`,e),()=>t?.removeEventListener(`change`,e)}}}export{e as t};

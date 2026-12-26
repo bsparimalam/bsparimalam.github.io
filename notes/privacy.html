@@ -107,23 +107,40 @@
           kept in this browser for up to 30 days, shown only by Recover in the File tab, and deleted
           as soon as the text is saved to a file or downloaded. A switch in Settings, Keep unsaved
           text for Recover, turns it off and deletes every copy. The copy is never sent anywhere.
-          Your settings and your keys stay in this browser profile too.
+          Your settings and your keys stay in this browser profile too. The browser keeps
+          fingerprints and numbers about Notes, for Watch, and no text of theirs, except those
+          copies.
         </li>
         <li>
           The app sends data only to the Provider you set up, only for a feature you use, and only
           what is listed below. Which Provider receives a file or a recording is your choice, for
-          that action.
+          that action. An Endpoint is a service whose address you type: the app sends it what it
+          would send any Provider, and can't vouch for what it does with it.
+        </li>
+        <li>
+          Autocomplete, Watch and Smart Actions run without your asking once a Provider is set up.
+          Each can be switched off, Autocomplete and Smart Actions in the Skills field and Watch in
+          Settings, and sends nothing while it is off.
+        </li>
+        <li>
+          A picture that a Note only links to, at a web address, is loaded from that address by your
+          browser when the picture is shown. The server there isn't told which page asked.
         </li>
         <li>
           The data of an image embedded in a Note is never sent as text. It reaches a Provider only
-          as a picture, scaled to at most 1,024 pixels, and only in three cases: a picture inside
-          the text you selected for Compose, every picture of the Note when you tick Include images
-          for a Review, and a picture Listen describes, after you allow it. Smart Actions,
-          Autocomplete, Proofread and Export as never send one.
+          as a picture, scaled to at most 1,024 pixels, and only in these cases: a picture inside
+          the text you selected for a Task or grill-me; every picture of the Note with a Task,
+          grill-me or a Review while <em>Embedded images</em> is ticked in the Prompt bar&rsquo;s +
+          list (off until you tick it, and then remembered); every picture of what is reviewed when
+          you tick Include images for a Review; and a picture Listen describes, after you allow it.
+          Smart Actions, Autocomplete, Watch and Export as never send one. A picture file that you
+          attach yourself goes, scaled to at most 2,048 pixels, with the request you attached it to.
         </li>
         <li>
-          What is sent is always the Accepted text of the Note: the text as if every pending
-          Suggestion were rejected and every Comment removed. Comments never leave the app.
+          What is sent is the Accepted text of the Note: the text as if every pending Suggestion
+          were rejected and every Comment removed. A Task you start, and grill-me, are also sent the
+          Comments and pending Suggestions, listed apart. Comments leave the app only with a Task
+          you start. Autocomplete and Watch never send them.
         </li>
         <li>
           Nothing that is sent is stored by the app. Keys are stored unencrypted on this device, so
@@ -143,68 +160,164 @@
           <tr>
             <td>Autocomplete</td>
             <td>
-              At most 2,000 characters of the Accepted text before the cursor and 200 after (in a
-              code, math or Mermaid block, the enclosing block, about 4,000 before and 800 after)
+              At most 400 words of the Accepted text before the cursor and 100 after, and the
+              headings the cursor is under (in a code, math or Mermaid block, the enclosing block,
+              about 4,000 characters before and 800 after), and, after Watch has read the whole
+              Note, its notes on the tone, the terms and the section at the cursor
             </td>
           </tr>
           <tr>
-            <td>Proofread</td>
+            <td>Watch</td>
             <td>
-              Changed blocks only, as Accepted text, each with the line before it; it checks
-              markdown as well as words
+              While you write, without your asking. Within minutes: the blocks you changed, as
+              Accepted text, each with the line before it, to your Reviewer, which checks markdown
+              as well as words; mistakes are underlined. From time to time, after much new text (at
+              first at most once an hour, after 1,000 added words that are 30% of the Note): the
+              whole Note as Accepted text, to your Reviewer, which reviews it and writes short notes
+              on it; then what it found, apart from the small fixes, with the text round each, to
+              your Writer. What it finds is shown over the text, and is in the Note only if you
+              accept or keep it. The notes stay in the page&rsquo;s memory and go with what
+              Autocomplete and your Tasks send. Never a Comment, a file or a picture. Watch is on by
+              default, with its switch and its numbers in Settings
             </td>
           </tr>
           <tr>
             <td>Dictionary</td>
             <td>
               The word you looked up (the selected words, up to five, or the word at the cursor) and
-              up to 300 characters of the Accepted text either side, to your fast model (embedded
-              image data left out)
-            </td>
-          </tr>
-          <tr>
-            <td>Translate</td>
-            <td>
-              The selection, or the whole Note when nothing is selected, as Accepted text, and the
-              language you named, to your default model (embedded image data left out). A long Note
-              is sent in pieces. You see the result as a change to accept before anything is written
+              up to 300 characters of the Accepted text either side, to your Helper (embedded image
+              data left out)
             </td>
           </tr>
           <tr>
             <td>Review</td>
             <td>
-              The whole Note as Accepted text, and the optional focus text (embedded image data left
-              out). With Include images ticked, which is off each time, every picture of the Note
-              too, up to 20, scaled to at most 1,024 pixels, if your default model can read images
+              The whole Note, or the text you selected, as Accepted text with its Comments and
+              pending Suggestions listed, the optional focus text, the ticked files and
+              Watch&rsquo;s notes on the Note, if it has made any (embedded image data left out), to
+              your Reviewer. Then what it found, apart from the small fixes, with the text round
+              each, to your Writer, which drops what doesn&rsquo;t hold. Pictures inside the text
+              you selected; with Include images ticked, which is off each time, every picture of
+              what is reviewed; and with <em>Embedded images</em> ticked in the Prompt bar, every
+              picture of the Note: up to 20, scaled to at most 1,024 pixels, if your Reviewer can
+              read images. A Note too long for the model is read section by section, each with a
+              short account of the others. What it finds is written into the Note as Comments and
+              Suggestions, or underlined
             </td>
           </tr>
           <tr>
-            <td>Compose</td>
+            <td>Tasks</td>
             <td>
-              The instruction, and the whole Note as Accepted text when it fits your default model;
-              otherwise the selection and up to 4,000 characters of it on either side (embedded
-              image data left out). A picture inside the selection goes with it, up to 8, scaled to
-              at most 1,024 pixels, if your default model can read images; a caret or the text
-              beside a picture sends none. The Command Box&rsquo;s Ask row is Compose, and sends the
-              same: what you typed there is the instruction, and nothing is sent while you type
+              Work you start, from the Prompt bar, a button or a command: Compose, Delegate,
+              Translate, Add markdown syntax, a Skill of yours that changes the Note or answers, and
+              Auto-edit. To your Writer: what you ask, the whole Note as Accepted text with its
+              Comments and pending Suggestions listed, the text you had selected, the ticked files,
+              and the names and descriptions of your Skills that have &ldquo;When it fits what I
+              ask&rdquo; on, and Watch&rsquo;s notes on the Note, if it has made any (embedded image
+              data left out). Delegate asks with the words of one Comment, and Auto-edit with each
+              pending Suggestion and Comment and what you typed after /auto-edit. While it works,
+              the model asks to read and search parts of the Note. A Note too long for the model
+              goes as its headings and the text round the selection. A long Translate, and work the
+              model splits into parts, go in several conversations, each with its part. A picture
+              inside the selection goes with it, up to 8, and with <em>Embedded images</em> ticked
+              in the Prompt bar every picture of the Note, those you selected first, up to 20; each
+              is scaled to at most 1,024 pixels and sent only to a model that can read images, and
+              otherwise the result says that none went. Without the tick, a caret or the text beside
+              a picture sends none. Then, to your Reviewer: what you asked, and each change as it
+              was and as it is now, with the text round it (or the answer, or the decisions). After
+              a second failed check the two models swap, so your Reviewer is then sent what your
+              Writer was. The model may ask you questions first; your answers go back to it, and to
+              the Check. A follow-up in the Prompt bar sends the same again with your answers and
+              follow-ups, and the Note with the Suggestions that Task made and you have not decided
+              on; the earlier conversation is not sent with it. A Task and its result are kept in
+              memory only while the bar shows them: they go when you dismiss them, send something
+              else, open another Note, or close or reload the page. Nothing is sent while you type
+            </td>
+          </tr>
+          <tr>
+            <td>Look-ups</td>
+            <td>
+              To check a fact or a citation in a Review, in Watch&rsquo;s reading of the whole Note
+              or in a Task: one claim, the sentence of your Note that makes it and the link given
+              there, to your Reviewer&rsquo;s Provider, which searches the web and opens the page
+              itself. Nothing else of the Note goes with it. Claude, Gemini and ChatGPT can; Ollama
+              and Endpoints can&rsquo;t, and facts are then left unchecked. The app contacts no one
+              but your Provider
+            </td>
+          </tr>
+          <tr>
+            <td>Skills you add or edit</td>
+            <td>
+              What the Skill&rsquo;s header asks for (the selection or the paragraph at the cursor,
+              words either side, the headings, or the whole Note), as Accepted text and without the
+              data of images, with its instructions, to the model it names. One that runs as a Task
+              is sent what the Tasks row says. You see a file&rsquo;s name, description and what it
+              would be given before you add it
+            </td>
+          </tr>
+          <tr>
+            <td>Choosing a Skill</td>
+            <td>
+              When you send an instruction and at least one Skill has &ldquo;When it fits what I
+              ask&rdquo; on: the instruction, and the names and descriptions of those Skills, to
+              your Helper. Nothing of your Note
+            </td>
+          </tr>
+          <tr>
+            <td>The model selector</td>
+            <td>
+              The names of models, to show in the Prompt bar: the first time you go into the bar,
+              your Writer&rsquo;s Provider is asked for its list, and <em>All models&hellip;</em>
+              asks every Provider you set up. Your key goes with it, and nothing of your Note
+            </td>
+          </tr>
+          <tr>
+            <td>Attachments</td>
+            <td>
+              Files you add with the + of the Prompt bar, or paste or drop there: only the ticked
+              ones, with the next thing you ask for: a Task, however you start it, or grill-me. A
+              PDF, picture, sound or video goes as it is when the model reads it. Word, Excel,
+              PowerPoint, CSV and other documents are converted in this browser and go as text,
+              without the data of their pictures. A recording goes first to your Transcription
+              Model, if you set one, and its transcript goes with the request. Adding a file sends
+              nothing. Files are kept in memory until you close or reload the page, and are never
+              stored
+            </td>
+          </tr>
+          <tr>
+            <td>grill-me</td>
+            <td>
+              When you start it: what you asked for, the whole Note as Accepted text with its
+              Comments and pending Suggestions listed, the text you had selected, the ticked files,
+              a picture only if you attach it, if it is in the selection or if
+              <em>Embedded images</em> is ticked, and the questions and your answers so far, to your
+              Writer. One request goes for each batch of questions and one for the Decisions. A Note
+              too long for the model is cut to what is around the cursor. Questions and answers are
+              kept only until you open another Note or close or reload the page
             </td>
           </tr>
           <tr>
             <td>Smart Actions</td>
             <td>
               When the context menu is opened (by a right-click, a long press, the Menu key,
-              Shift-F10, the Command Box or the Ribbon&rsquo;s Compose button; selecting text sends
-              nothing): the selection, or the paragraph at the cursor, as Accepted text, up to 1,000
-              characters before it and 300 after, and the Note&rsquo;s title, to your fast model
-              (embedded image data left out). Turn it off with &ldquo;Suggest actions in the context
-              menu&rdquo; in Settings, and nothing is sent when it is opened
+              Shift-F10 or a command, or by itself one second after you select text with the mouse),
+              and when you go into the Prompt bar with text selected, never by selecting alone
+              otherwise: the selection, or the paragraph at the cursor, as Accepted text, up to
+              1,000 characters before it and 300 after, and the Note&rsquo;s title, to your Helper
+              (embedded image data left out). Turn it off in the Skills field (edit smart-actions,
+              &ldquo;When the Context Menu opens&rdquo;), and nothing is sent when it is opened or
+              when you go into the bar. Settings, &ldquo;Open the Context Menu after selecting text
+              with the mouse&rdquo;, stops it opening by itself
             </td>
           </tr>
           <tr>
             <td>Export as, a format written by a Provider</td>
             <td>
-              The whole Note as Accepted text, without the data of its images, to your default
-              model, which writes the file. You see the result before it is saved. Nothing is stored
+              The whole Note as Accepted text, without the data of its images, to your Writer, which
+              writes the file; your Reviewer is then sent the Note and the file, to compare them.
+              You see the result before it is saved. Nothing is stored. Word, OpenDocument, EPUB,
+              RTF, LaTeX and PowerPoint are not written this way: Pandoc writes them in this
+              browser, and they are sent nowhere
             </td>
           </tr>
           <tr>
@@ -212,10 +325,10 @@
             <td>
               The Accepted text of each block, to the Provider that speaks, in pieces of about 1,000
               characters (links are read by their text, never their address; code is announced, not
-              sent). A formula, table or diagram and a line of context go to your default model to
-              be put into words, unless you turn that off. An image embedded in the Note goes,
-              scaled to at most 1,024 pixels, to your default model only if you say yes. The audio
-              is kept in memory for the session and never stored
+              sent). A formula, table or diagram and a line of context go to your Writer to be put
+              into words, unless you turn that off. An image embedded in the Note goes, scaled to at
+              most 1,024 pixels, to your Writer only if you say yes. The audio is kept in memory for
+              the session and never stored
             </td>
           </tr>
           <tr>
@@ -223,51 +336,71 @@
             <td>
               The file itself, to the Provider you choose for it in the Import dialog, with the
               description of its format if you wrote one. A <code>.txt</code> file goes, as text, to
-              your default model. Nothing is sent until you press Import, and the original file is
-              never stored
+              your Writer. What is made of a file is then compared with it by the Reviewer of the
+              same Provider, which is sent both, where it can read the file; a
+              <code>.txt</code> file&rsquo;s result goes to your Reviewer. Nothing is sent until you
+              press Import, and the original file is never stored. Word, Excel (.xlsx), PowerPoint
+              (.pptx), OpenDocument text, EPUB, RTF, HTML, LaTeX, Jupyter, Org, reStructuredText,
+              CSV and other documents that Pandoc reads, and markdown from GitHub or CommonMark, are
+              converted in this browser by Pandoc and sent nowhere
             </td>
           </tr>
           <tr>
             <td>Dictation and audio Import</td>
             <td>
               The recording, to the Provider you choose for transcription (ChatGPT, Gemini or
-              Ollama); then the transcript and the Accepted text around the cursor, to your default
-              model, to add Markdown syntax. The recording is kept in memory until you accept or
-              reject the result, and is never stored
+              Ollama); then the transcript and the Accepted text around the cursor, to your Writer,
+              to add Markdown syntax. An imported recording&rsquo;s result is then checked by your
+              Reviewer. The recording is kept in memory until you accept or reject the result, and
+              is never stored
             </td>
           </tr>
           <tr>
             <td>Generated pictures</td>
             <td>
-              Only the drawing prompt, as it stands when you press Generate in the Picture card, to
-              the Provider of your Image model, which may not be your default model&rsquo;s. Nothing
-              else is sent to it: nothing of your Note, and none of its pictures. The prompt is
-              written by your default model from what Compose sent it, and you can change it first.
-              The picture is kept in the Note only if you accept it
+              Only the drawing prompt, as it stands when you press Generate in the Prompt bar, to
+              the Provider of your Image model, which may not be your Writer&rsquo;s. Nothing else
+              is sent to it: nothing of your Note, and none of its pictures. The prompt is written
+              by your Writer from what Compose sent it, and you can change it first. The picture is
+              kept in the Note only if you accept it
             </td>
           </tr>
           <tr>
-            <td>Table Format, Read Mode, Export HTML, Print and PDF</td>
+            <td>
+              Table Format, Read Mode, Export HTML, Print, PDF, and Import and Export with Pandoc
+            </td>
             <td>Nothing; runs locally</td>
           </tr>
         </tbody>
       </table>
       <p>
         The Accepted text is the Note as if every pending Suggestion were rejected and every Comment
-        removed. Comments never leave the app.
+        removed. Comments leave the app only with a Task you start. Autocomplete and Watch never
+        send them.
+      </p>
+      <p>
+        The Request Log is kept in the page&rsquo;s memory until the page closes, and leaves it only
+        as a file you export. It holds the text sent to your Provider, parts of your Notes included,
+        and never your API keys or the data of a picture, recording or file. A switch in Settings,
+        on by default, turns it off.
       </p>
 
       <h2>Each Provider's own policy</h2>
       <p>When you use a Provider, its privacy policy applies to what it receives:</p>
       <ul>
         <li>
-          <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a> (Claude)
+          <a href="https://www.anthropic.com/legal/privacy" rel="noopener">Anthropic</a> (Claude).
+          Anthropic keeps requests to Claude Opus 5.6 for 30 days.
         </li>
         <li>
           <a href="https://openai.com/policies/privacy-policy" rel="noopener">OpenAI</a> (ChatGPT)
         </li>
         <li><a href="https://policies.google.com/privacy" rel="noopener">Google</a> (Gemini)</li>
         <li>Ollama runs on your own computer and sends nothing off it.</li>
+        <li>
+          An Endpoint you add is run by whoever runs its address. The app sends your text there, can
+          not know what becomes of it, and can't vouch for it.
+        </li>
       </ul>
 
       <p><a href="./">Back to Notes</a></p>

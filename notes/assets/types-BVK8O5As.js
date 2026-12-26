@@ -1,0 +1,1 @@
+var e=[`spelling`,`grammar`,`punctuation`,`syntax`,`markdown`];export{e as t};

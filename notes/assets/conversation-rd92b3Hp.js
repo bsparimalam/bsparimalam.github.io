@@ -1,0 +1,1 @@
+function e(e){let t=[],n=[];return{async next({results:r=[],say:i,effort:a}){let o=t.length===0?await e.open(i):[...t,...e.reply(r,i,n)],{items:s,turn:c}=await e.send(o,a);return t=[...o,...s],n=c.calls,c}}}function t(e){if(e.trim()===``)return{};try{return JSON.parse(e)}catch{return e}}export{t as n,e as t};
