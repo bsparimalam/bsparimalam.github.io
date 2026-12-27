@@ -1,0 +1,1 @@
+import{on as e}from"./index-BLmQGa0k.js";var t=()=>e();export{t as markdown};

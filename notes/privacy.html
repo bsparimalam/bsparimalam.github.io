@@ -124,17 +124,22 @@
         </li>
         <li>
           A picture that a Note only links to, at a web address, is loaded from that address by your
-          browser when the picture is shown. The server there isn't told which page asked.
+          browser when the picture is shown: in Read Mode, and in Edit Mode, which draws only
+          <code>https://</code> addresses and loads one only once the cursor has left it, so that a
+          half-typed address is never contacted. A Settings switch stops Edit Mode drawing pictures
+          at all. A diagram that names a web address may load it as it is drawn, which in Edit Mode
+          is likewise only once the cursor has left the diagram. A server isn't told which page
+          asked.
         </li>
         <li>
           The data of an image embedded in a Note is never sent as text. It reaches a Provider only
           as a picture, scaled to at most 1,024 pixels, and only in these cases: a picture inside
-          the text you selected for a Task or grill-me; every picture of the Note with a Task,
-          grill-me or a Review while <em>Embedded images</em> is ticked in the Prompt bar&rsquo;s +
-          list (off until you tick it, and then remembered); every picture of what is reviewed when
-          you tick Include images for a Review; and a picture Listen describes, after you allow it.
-          Smart Actions, Autocomplete, Watch and Export as never send one. A picture file that you
-          attach yourself goes, scaled to at most 2,048 pixels, with the request you attached it to.
+          the text you selected for a Task, grill-me or a Review; every picture of the Note with a
+          Review of the whole Note; every picture of the Note with a Task or grill-me while
+          <em>Embedded images</em> is ticked in the Prompt bar&rsquo;s + list (off until you tick
+          it, and then remembered); and a picture Listen describes, after you allow it. Smart
+          Actions, Autocomplete, Watch and Export as never send one. A picture file that you attach
+          yourself goes, scaled to at most 2,048 pixels, with the request you attached it to.
         </li>
         <li>
           What is sent is the Accepted text of the Note: the text as if every pending Suggestion
@@ -196,13 +201,12 @@
               pending Suggestions listed, the optional focus text, the ticked files and
               Watch&rsquo;s notes on the Note, if it has made any (embedded image data left out), to
               your Reviewer. Then what it found, apart from the small fixes, with the text round
-              each, to your Writer, which drops what doesn&rsquo;t hold. Pictures inside the text
-              you selected; with Include images ticked, which is off each time, every picture of
-              what is reviewed; and with <em>Embedded images</em> ticked in the Prompt bar, every
-              picture of the Note: up to 20, scaled to at most 1,024 pixels, if your Reviewer can
-              read images. A Note too long for the model is read section by section, each with a
-              short account of the others. What it finds is written into the Note as Comments and
-              Suggestions, or underlined
+              each, to your Writer, which drops what doesn&rsquo;t hold. A Review of the whole Note
+              always includes its embedded images, up to 20, and a Review of selected text the
+              pictures inside it, up to 8: scaled to at most 1,024 pixels, and only if your Reviewer
+              can read images, and otherwise the result says that none went. A Note too long for the
+              model is read section by section, each with a short account of the others. What it
+              finds is written into the Note as Comments and Suggestions, or underlined
             </td>
           </tr>
           <tr>
@@ -304,10 +308,13 @@
               and when you go into the Prompt bar with text selected, never by selecting alone
               otherwise: the selection, or the paragraph at the cursor, as Accepted text, up to
               1,000 characters before it and 300 after, and the Note&rsquo;s title, to your Helper
-              (embedded image data left out). Turn it off in the Skills field (edit smart-actions,
-              &ldquo;When the Context Menu opens&rdquo;), and nothing is sent when it is opened or
-              when you go into the bar. Settings, &ldquo;Open the Context Menu after selecting text
-              with the mouse&rdquo;, stops it opening by itself
+              (embedded image data left out). One request answers with five instructions you might
+              give next, which are kept in memory by that text until you close or reload the page,
+              so the same text is not sent for them again; choosing one starts a Task. Turn it off
+              in the Skills field (edit smart-actions, &ldquo;When the Context Menu opens&rdquo;),
+              and nothing is sent when it is opened or when you go into the bar. Settings,
+              &ldquo;Open the Context Menu after selecting text with the mouse&rdquo;, stops it
+              opening by itself
             </td>
           </tr>
           <tr>

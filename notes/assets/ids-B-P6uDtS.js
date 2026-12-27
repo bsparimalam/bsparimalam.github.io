@@ -1,0 +1,1 @@
+var e=`user-content-`;export{e as t};

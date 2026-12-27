@@ -1,0 +1,1 @@
+import{r as e}from"./builtin-BXmKDkwy.js";import{t}from"./request-BdsKeonN.js";function n(n,r=e(`smart-actions`)){let i=[];return n.title&&i.push({tag:`title`,text:n.title,tight:!0}),n.before&&i.push({tag:`before`,text:n.before}),n.text!==``&&i.push({tag:n.kind,text:n.text}),n.after&&i.push({tag:`after`,text:n.after}),t({...r,parts:i})}export{n as smartActionsRequest};
