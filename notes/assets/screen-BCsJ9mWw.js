@@ -1,0 +1,1 @@
+function e(){let e=(e=>typeof window.matchMedia==`function`?window.matchMedia(e):null)(`(max-width: 720px)`);return{sheet:()=>e?.matches??!1,onSheetChange(t){return e?.addEventListener(`change`,t),()=>e?.removeEventListener(`change`,t)}}}export{e as t};

@@ -1,1 +1,0 @@
-import{sn as e}from"./index-1hRgUI4I.js";var t=()=>e();export{t as markdown};

@@ -1,2 +1,0 @@
-import{zr as e}from"./index-1hRgUI4I.js";function t(e){let t=e.replace(/\s+/g,` `).trim().slice(0,60).trim();return t===``?void 0:t}function n(t,n){return e(t.replace(/\r\n?/g,`
-`).trim(),n).trim()}export{t as n,n as t};

@@ -1,1 +1,0 @@
-import{I as e,K as t,Vr as n}from"./index-1hRgUI4I.js";import{t as r}from"./tokens-Dbi031pQ.js";import{n as i}from"./size-xppN18Ep.js";function a(t,n){return t.reduce((e,t)=>e+r(t),n*e)}function o(e,r,a){let{limit:o}=i(``,a);if(i(e,a).tokens+r.tokens>o*.8)throw new n(`contextTooLong`,t)}export{a as n,o as t};
