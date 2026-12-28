@@ -1,2 +1,0 @@
-import{Lr as e}from"./index-BLmQGa0k.js";var t=`English.Spanish.French.German.Italian.Portuguese.Dutch.Swedish.Polish.Turkish.Russian.Ukrainian.Arabic.Hebrew.Persian.Hindi.Bengali.Tamil.Telugu.Urdu.Chinese (Simplified).Chinese (Traditional).Japanese.Korean.Vietnamese.Thai.Indonesian`.split(`.`);function n(e){let t=e.replace(/\s+/g,` `).trim().slice(0,60).trim();return t===``?void 0:t}function r(t,n){return e(t.replace(/\r\n?/g,`
-`).trim(),n).trim()}export{r as n,n as r,t};

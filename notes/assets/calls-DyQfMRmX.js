@@ -1,0 +1,1 @@
+import{o as e}from"./parts-DV8elMwc.js";async function t(t){let n=t.calls.flatMap(n=>{let r=e(t.copy,t.instruction,n.input);return r?[{id:n.id,asked:r}]:[]}).slice(0,Math.max(0,10-t.done)),r=await t.lookUps.check(n.map(e=>e.asked),t.ask,t.signal);return new Map(n.map((e,t)=>[e.id,r[t]]))}export{t};
